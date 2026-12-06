@@ -53,6 +53,8 @@ ask the human which form is canonical rather than adding a third.
 - **Continuing existing work** → stay in that work's directory and keep
   appending to its three files. **A new session is not a reason to create a
   new directory.** Neither is a new day, a new sub-goal, or a handoff.
+  Where the workspace's node contract assigns each task directory to one
+  node, continue a directory only on the node that owns it.
 - **A genuinely new topic** → new directory, dated the day it starts.
 - **Cannot tell which** → ask the human. Do not guess: guessing wrong splits
   one work's history across two directories, and the split is not visible to
@@ -80,7 +82,7 @@ because the stale ones are still trusted.
 
 | Trigger | Action |
 |---|---|
-| **T1 — work starts** | Create the directory. `STATUS.md` first version and the first `worklog.md` entry. On the first directory in a repository, check the existing scratch/ignore policy. |
+| **T1 — work starts** | Create the directory. `STATUS.md` first version and the first `worklog.md` entry. On the first directory in a repository, check the existing scratch/ignore policy. Where the workspace's node contract assigns task directories to nodes, register the ownership of the new directory as the contract says. |
 | **T2 — the human rules on something or changes direction** | Append to `worklog.md` immediately, quoting the human verbatim with `>`. Update `STATUS.md`'s next-step section. |
 | **T3 — a deliverable unit lands** | Append to `worklog.md`; edit only the changed parts of `STATUS.md`. |
 | **T4 — something fails** | Record it in `worklog.md` at the time it happens. Do not clean it up afterwards. |
@@ -142,6 +144,9 @@ current step and the next action.
 
 - Follow an existing batch or directory convention while keeping the three
   files distinct.
+- If the workspace's node contract assigns task directories to nodes, only
+  the owning node writes a directory. The owner record is maintained by the
+  tool the contract names and is never edited by hand.
 - `agent_workspace/` is ignored by the host repository by default. If it is
   not listed in `.gitignore`, follow the existing scratch policy or report the gap; do not add it automatically.
 - The directory may be its own repository when the human wants its history

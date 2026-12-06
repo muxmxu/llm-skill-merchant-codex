@@ -1,6 +1,6 @@
 {
   "name": "multi-agent-discussion",
-  "version": "1.0.1+codex",
+  "version": "1.0.2+codex",
   "description": "suit-for-ai-research-assistant: File-based multi-agent debate with accurate quotations, evidence labels, assigned-file ownership, and human arbitration.",
   "author": {
     "name": "llm-skill-merchant maintainers"

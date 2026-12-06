@@ -54,11 +54,11 @@ A later sync adds Venue Review mode
 (10th), contract-directory resolution, paper co-writing bias countermeasures,
 source-constrained research-log transformation, and the `agent-workspace`,
 `magi`, and `slack-message` plugins. Recent adapted updates add contract-governed
-multi-node handoff, a resumable research-loop pipeline with post-write log
+per-task node handoff, a resumable research-loop pipeline with post-write log
 checks, and contract-driven integration delegation for implementation work.
-The code-agent kit now includes code-handoff and code-takeover and the 1.5.1
+The code-agent kit also includes code-handoff, code-takeover, and the 1.5.1
 long-term records and offline-fetch fixes. Codex-native setup, health-check,
-and teardown skills also expose the existing
+and teardown skills expose the existing
 Telegram relay lifecycle. Claude-only command files and Workflow JavaScript
 are intentionally replaced by Codex skill or collaboration rules; Codex-specific
 dispatch, validation, and plugin metadata remain local.

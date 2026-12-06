@@ -37,7 +37,7 @@ The contract's skill interface section declares or points to the values below.
 | `<watch defaults>`, `<bus review rounds>` | Heartbeat interval, acknowledgement time limit, time cap and tolerance for failed polls; the cap on rework rounds of the bus review. |
 | `<recovery read budget>` | The line limits of Recovery: the total for steps 1 to 5, and the worklog read of step 4. |
 | `<report base table>` | The rows every backfill report table must contain, or the rule by which the assistant chooses them; and the rule on whether figures are made and to what standard. |
-| `<node contract>` | The multi-node contract, when the workspace has one. Its start-of-work, end-of-work and write-vault routines take precedence over this reference. |
+| `<node contract>` | The multi-node contract, when the workspace has one. Its start-of-work, end-of-work and write-vault routines take precedence over this reference. It may assign each topic directory to one node: only that node writes the directory or advances its topic, and the contract names the ownership check. |
 
 Declared without a placeholder: the standing authorization table (action, scope, conditions) and the dispatch vocabulary (which actions the human's usual words for dispatching denote).
 
@@ -46,7 +46,7 @@ Declared without a placeholder: the standing authorization table (action, scope,
 The loop becomes active in exactly two ways:
 
 1. The human explicitly requests the research loop for a topic, or asks to resume one.
-2. A session resumes an active loop from its records and the human continues that loop.
+2. A session resumes an active loop from its records and the human continues that loop. When `<node contract>` assigns the topic directory to another node, this node does not continue the topic and reports its owner.
 
 A discussion, restatement, or request for a log or bus artifacts alone does not activate the loop or authorize creation of its records.
 
@@ -104,6 +104,8 @@ After backfill the human receives: the outcome first (delivery state and reconci
 
 During Supervision, "stop" means only this: request a decision through `<human channel>` only when messaging is authorized, and otherwise report in the current session; keep watching only while the dispatcher permits it. It never pauses or ends the executor; ending and correcting belong to the gate Correction, termination, deleting artifacts.
 
+Before starting or resuming a watch, check the topic's ownership using the online check prescribed by `<node contract>`. Do not watch a topic owned by another node.
+
 | Event | What to do |
 |---|---|
 | Blocked | Inspect the declared transport and blocked record, report the reason and options, and stop the watcher on terminal `blocked` as required by `task-dispatch.md`. |
@@ -141,7 +143,7 @@ Authorization rules. They do not weaken Authority and authentication, Dispatch r
 
 In a new session or after a compaction the main thread reads in this order. Steps 1 to 5 stay within the total that `<recovery read budget>` sets; the stage contracts and artifacts of steps 6 and 7 are not counted. Where `<node contract>` exists, its start-of-work routine runs first and these steps do not replace it.
 
-1. Find the topic directory. Take the topic or directory supplied by the human. Without one, look under `<records dir>` for STATUS files that contain `<loop section heading>` with a stage other than the closed state. Exactly one: take it. Several: take the one whose topic the compaction summary or the session-start injection names; without such a hint, the most recently modified one that matches the human's current request. Ask the human only when it still cannot be decided.
+1. Find the topic directory. Take the topic or directory supplied by the human. A directory that `<node contract>` assigns to another node is not taken: report its owner. Without one, look under `<records dir>` for STATUS files that contain `<loop section heading>` with a stage other than the closed state. Exactly one: take it. Several: take the one whose topic the compaction summary or the session-start injection names; without such a hint, the most recently modified one that matches the human's current request. Ask the human only when it still cannot be decided.
 2. The STATUS file, in full.
 3. The HANDOFF file, in full.
 4. The worklog from the top down to the most recent stage-change entry, within the worklog limit of `<recovery read budget>`. Older entries are searched by title, not read through.
@@ -192,6 +194,6 @@ The check is defined in `research-log-writing.md`, Step 6, and applies to every 
 - Results are not interpreted and the next direction is not chosen for the human. Backfill writes tables, figures and what is needed to read them.
 - Authority and authentication, Dispatch records, and Gate protocol of `task-dispatch.md` apply unchanged. Activating the loop, approving a log, or a message without a named batch is not a dispatch authorization.
 - Sub-agents write artifacts and reports. The main thread alone advances stages, records authorizations and edits the loop section.
-- Where `<node contract>` exists, its start-of-work, end-of-work and write-vault routines come first, and a workspace write gate, where there is one, stays in force.
+- Where `<node contract>` exists, its start-of-work, end-of-work and write-vault routines come first, and a workspace write gate, where there is one, stays in force. Where it assigns topic directories to nodes, this node writes a topic directory and advances its stages (bus writes, dispatch, watches) only for topics it owns.
 
 Codex dispatch precedence: `task-dispatch.md` governs authenticated authority, immutable task and manifest identity, required gates, transport, acknowledgement, revision, watcher, and completion. A loop or standing authorization cannot replace an authenticated dispatch manifest, waive a non-waivable gate, authorize messages, or override platform restrictions. Do not assume delegation, asynchronous execution, or a watcher is available. If an independent check cannot run, record NOT RUN rather than claiming a self-review as independent.

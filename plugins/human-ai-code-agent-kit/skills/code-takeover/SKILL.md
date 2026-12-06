@@ -91,8 +91,8 @@ Stop and report each; none is repaired by this skill.
 
 ## Differences from the RA node handoff
 
-The research-assistant kit's node handoff uses a sync tool, a HOLDER marker,
-and a node contract. This skill uses none of them: the workspace is not a git
+The research-assistant kit's node handoff uses a sync tool, per-task ownership
+records, and a node contract. This skill uses none of them: the workspace is not a git
 repository and is copied directly, and the human names the target. Reason:
 the human's instruction that a handoff is only the three files plus a kickoff
 instruction, with code carried by git.

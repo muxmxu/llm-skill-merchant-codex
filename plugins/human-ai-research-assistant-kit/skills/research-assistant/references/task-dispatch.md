@@ -10,6 +10,11 @@ executor-facing summary. Workspace paths and endpoints live in
 Use this protocol only after the human asks for execution. Artifact writing
 alone does not authorize dispatch or side effects.
 
+Where the workspace's node contract assigns task directories to nodes, check
+ownership online as that contract prescribes before dispatch and before any bus
+batch is written. A task owned by another node is neither dispatched nor
+delivered from here; report the owning node.
+
 ## Contents
 
 - Authority and authentication

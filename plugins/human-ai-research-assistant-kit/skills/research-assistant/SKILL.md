@@ -1,6 +1,6 @@
 ---
 name: research-assistant
-description: "suit-for-ai-research-assistant: Discuss research and transform supplied evidence into logs, decisions, references, tasks, papers, or presentations. Use for research collaboration; choose the requested mode before loading its rules. Use the research loop when explicitly requested for staged research and result backfill. Formal dispatch and review require that specific request."
+description: "suit-for-ai-research-assistant: Discuss research and transform supplied evidence into logs, decisions, references, tasks, papers, or presentations. Use for research collaboration; choose the requested mode before loading its rules. Formal dispatch and review require that specific request."
 ---
 
 # Human-AI Research Assistant Kit
@@ -16,6 +16,14 @@ Research Log -> Decision/Progress, Reference, or Task preserves each audience
 and its source chain. Do not merge these layers for research-direction or
 claim-changing work unless explicitly requested. Ordinary maintenance may
 use an authenticated human instruction without a fabricated research log.
+
+Where a project node contract assigns ownership per task, run its start-of-work
+routine before substantive work and confirm this node owns the selected task
+before writing its records or advancing its actions. Different tasks may run
+on different nodes at the same time; one task has one owning node at a time.
+Another node may read that task but does not write or advance it. Switching AI
+tools on the same node does not change ownership. Run the contract's end-of-work
+routine at the applicable trigger.
 
 Read `references/shared-collaboration-rules.md` for every selected mode.
 Keep its subset rule, missing-information protocol, evidence and memory rules.
@@ -96,7 +104,7 @@ Additional workflows, only when requested or required by the selected mode:
 - `references/research-loop.md`: carry an explicitly requested topic through
   staged research and result backfill.
 - `references/task-dispatch.md`: dispatch and supervise an execution task.
-- `references/node-handoff.md`: move research-workspace ownership between configured nodes, or take over work on this node. Load the full reference before acting. This workflow requires the project-bound `MULTI-NODE-SOP.md` and an explicit Codex request/authorization mapping in that contract; never infer node facts, command access, or approval from another host's rules.
+- `references/node-handoff.md`: move one task's ownership between configured nodes, or take over a task on this node. Load the full reference before acting. This workflow requires the project-bound `MULTI-NODE-SOP.md` and an explicit Codex request/authorization mapping in that contract; never infer node facts, command access, or approval from another host's rules. Changing AI tools on the same node does not change task ownership.
 - `references/code-agent-execution.md`: the receiving executor's contract.
 - `references/comment-revision-cycle.md`: transform reviewer feedback into
   approved, executed, and verified manuscript changes.
