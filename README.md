@@ -17,6 +17,7 @@ codex plugin add slack-message@llm-skill-merchant-codex
 codex plugin add agent-workspace@llm-skill-merchant-codex
 codex plugin add magi@llm-skill-merchant-codex
 codex plugin add multi-agent-discussion@llm-skill-merchant-codex
+codex plugin add cross-agent-validation@llm-skill-merchant-codex
 codex plugin add tg-ask@llm-skill-merchant-codex
 ```
 
@@ -33,6 +34,7 @@ new thread.
 | `slack-message` | `slack-message-drafting` | Recipient-aware Slack drafting for manual sending; never posts messages. |
 | `agent-workspace` | `agent-workspace` | Per-task `worklog.md`, `STATUS.md`, and `HANDOFF.md` continuity records. |
 | `magi` | `magi` | Evidence-audited decision council with human arbitration. Claude command and Workflow wrappers are not included. |
+| `cross-agent-validation` | `cross-agent-validation` | Independent heterogeneous-provider audits of decision-affecting silent behavior, with blind handoff and isolated review files. |
 | `multi-agent-discussion` | `multi-agent-discussion` | File-based, multi-round research debate with human arbitration. |
 
 | `tg-ask` | `tg-ask` | Telegram relay shared by Claude and Codex tmux sessions, with setup, health check, and teardown via the skill. Codex hooks require trust; without usable hooks, `/watch` shows screen state only. |

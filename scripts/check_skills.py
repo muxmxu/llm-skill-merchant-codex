@@ -264,8 +264,8 @@ def check_sync(root: Path, errors: list[str]) -> dict[str, Any] | None:
 def check_manifests(root: Path, errors: list[str]) -> None:
     manifests = sorted(root.glob("plugins/*/.claude-plugin/plugin.json"))
     manifests += sorted(root.glob("plugins/*/.codex-plugin/plugin.json"))
-    if len(manifests) != 7:
-        add_error(errors, root / "plugins", f"expected exactly seven plugin manifests (found {len(manifests)})")
+    if len(manifests) != 8:
+        add_error(errors, root / "plugins", f"expected exactly eight plugin manifests (found {len(manifests)})")
     for path in manifests:
         value = load_json(path, errors)
         if value is None:
@@ -280,7 +280,7 @@ def check_manifests(root: Path, errors: list[str]) -> None:
 
 def check_repo(root: Path, errors: list[str]) -> RepoState:
     skill_paths = sorted(root.glob("plugins/*/skills/*/SKILL.md"))
-    expected_count = 17 if (root / ".agents/plugins/marketplace.json").is_file() else 14
+    expected_count = 18 if (root / ".agents/plugins/marketplace.json").is_file() else 15
     if len(skill_paths) != expected_count:
         add_error(errors, root / "plugins", f"expected exactly {expected_count} SKILL.md files (found {len(skill_paths)})")
     skills: list[Skill] = []

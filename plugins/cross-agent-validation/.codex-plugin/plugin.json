@@ -1,0 +1,24 @@
+{
+  "name": "cross-agent-validation",
+  "description": "Heterogeneous cross-agent audit for silent behaviors that could distort research decisions, using blind file-handoff or offline headless verification under a separate validation contract.",
+  "version": "1.0.0+codex",
+  "author": {
+    "name": "llm-skill-merchant maintainers"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cross-Agent Validation",
+    "shortDescription": "Independent audits of research decisions.",
+    "longDescription": "Heterogeneous cross-agent audit for silent behaviors that could distort research decisions, using blind file-handoff or offline headless verification under a separate validation contract.",
+    "developerName": "llm-skill-merchant maintainers",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Audit this validation pack as an independent Validator."
+    ]
+  }
+}
