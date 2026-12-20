@@ -90,6 +90,11 @@ Audience: code_agent
 
 ## Rules
 
+Distinguish the research objective, explicit constraints, acceptance outcomes,
+and optional methods. Explain the basis for any added hard requirement. Add
+conditions needed for research validity and attribute optional precautions
+accurately.
+
 1. A single decision artifact may contain multiple `### Decision:` blocks.
 2. Omit optional sections only when they are genuinely absent and not necessary for code-agent action.
 3. Do not invent code impact. If implementation impact is uncertain, write `Implementation impact: uncertain; requires code inspection.`

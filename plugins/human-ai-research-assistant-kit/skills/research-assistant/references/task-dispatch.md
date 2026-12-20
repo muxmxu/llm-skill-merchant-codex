@@ -131,6 +131,10 @@ a distinct reviewer. If independent reviewer tooling is unavailable, record
 its gate as `NOT RUN`; a main-session self-check is `self-review`, not an
 independent review.
 
+The existing review checks both omissions and unnecessary requirements. A
+reviewer may challenge either within the existing review. Handoffs reference
+existing evidence and identify unresolved items.
+
 ## Delivery
 
 Use either the workspace's delivery bus or a direct transport explicitly
@@ -271,8 +275,9 @@ superseded revisions, and open risks. The executor persists `completed` only
 after the report and result signal exist and all release conditions are
 satisfied; otherwise it uses terminal `blocked`.
 
-On a result signal, verify the report, hashes, gate records, and a sample of raw
-evidence before reporting to the human. Durable research results may then be
+On a result signal, reconcile the actual deliverables and raw results with the
+report and conclusions. Verify required hashes and gate records before
+reporting to the human. Durable research results may then be
 recorded in a new research log entry; maintenance and operations results do not
 require a synthetic log.
 

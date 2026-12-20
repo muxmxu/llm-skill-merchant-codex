@@ -79,6 +79,9 @@ modify code, perform production execution, or duplicate an assigned endpoint.
 
 Every substantive artifact receives an adversarial check before delivery:
 
+- Check for excessive requirements as well as omissions. Reuse available
+  evidence while independently judging its scope and correctness. Identify
+  unresolved items in the handoff.
 - Re-derive quoted numbers from the named source file.
 - Compare before and after state when files were changed.
 - Check that the producer stayed within scope and preserved the target

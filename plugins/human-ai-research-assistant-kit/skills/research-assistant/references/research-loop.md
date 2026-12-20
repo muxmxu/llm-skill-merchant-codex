@@ -141,6 +141,8 @@ Authorization rules. They do not weaken Authority and authentication, Dispatch r
 
 ## Recovery
 
+Reuse checks whose evidence and scope remain valid. Repeat only missing, invalidated, contradictory, or explicitly required checks. A progress query alone does not restart work. When a known item changes, check it and affected conclusions. If the change scope is uncertain, check enough to restore confidence.
+
 In a new session or after a compaction the main thread reads in this order. Steps 1 to 5 stay within the total that `<recovery read budget>` sets; the stage contracts and artifacts of steps 6 and 7 are not counted. Where `<node contract>` exists, its start-of-work routine runs first and these steps do not replace it.
 
 1. Find the topic directory. Take the topic or directory supplied by the human. A directory that `<node contract>` assigns to another node is not taken: report its owner. Without one, look under `<records dir>` for STATUS files that contain `<loop section heading>` with a stage other than the closed state. Exactly one: take it. Several: take the one whose topic the compaction summary or the session-start injection names; without such a hint, the most recently modified one that matches the human's current request. Ask the human only when it still cannot be decided.

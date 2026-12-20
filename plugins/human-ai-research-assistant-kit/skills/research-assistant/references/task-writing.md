@@ -150,11 +150,20 @@ Objective, checkable conditions. Every item must be verifiable from the delivera
 
 ## Rules
 
+Separate objectives, explicit constraints, observable acceptance outcomes, and
+optional methods. Fix a method when the human specifies it, a protocol
+requires it, or it changes the meaning of the result. Otherwise leave it to
+the executor. Give the basis for added hard requirements, including conditions
+necessary for scientific validity. Specify relevant details such as
+configuration, endpoints, sample counts, folds or rerun conditions when they
+matter, with sources where applicable. Require identity checks when needed for
+a meaningful comparison or by protocol. Scope them to those needs.
+
 1. Do not invent scope. If out-of-scope items are missing, ask.
 2. Inputs priority order matters. If priority is unclear, infer a proposed order and ask for confirmation before finalizing.
 3. Deliverables must be exact paths. Avoid vague deliverables like "write a report".
 4. Acceptance criteria must be verifiable from deliverables alone.
-5. Procedure steps must be ordered and atomic. Each step should produce a file, finding, log, patch, test result, or explicit decision.
+5. Order procedure steps around the work. Reference existing evidence where sufficient. Require proof artifacts only where needed.
 6. Use `status: active` on creation. It is immutable task metadata, not runtime state; runtime transitions live only in the acknowledgement record.
 7. Every task must bind its parent authority's exact bytes by kind, path/event, revision, and SHA-256. Research-direction, evaluation-meaning, or claim changes require the current Log → Progress/Decision → Task chain, even when the action is operational. Only non-research-changing maintenance, read-only investigation, and operations may cite an authenticated `human_instruction` directly; do not fabricate a research log.
 8. It is allowed to prescribe exact implementation details, formulas, interface behavior, or required wording when the human explicitly wants the code agent to follow that design. If implementation details are not human-mandated, state goals and constraints without over-controlling the code agent.
