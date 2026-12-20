@@ -53,6 +53,11 @@ one-line current state (newest run dir, any live training) and ask which.
 ## Subcommands
 
 ### launch
+
+Reuse valid evidence for unchanged static inputs. Before launch recheck live
+resources, paths and the risk of a duplicate launch. Perform every
+project-required pre-flight item.
+
 1. Read the doc's `## Launch`, `## Pre-flight checklist`, `## Environments`.
 2. Determine target environment (default local unless the user says otherwise).
 3. Run EVERY pre-flight item; print a pass/fail line per item. Any failure →

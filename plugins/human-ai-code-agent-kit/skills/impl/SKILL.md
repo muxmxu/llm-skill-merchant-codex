@@ -38,11 +38,12 @@ boundary; do not fabricate a `Task` merely to route the work. Research-
 direction or claim-changing work still follows the artifact chain in
 `../../references/roles.md`.
 
-Before any side effect from a direct instruction, record its trusted user-
-message event id when exposed. Otherwise assign a run-local instruction id.
-Set revision `1` and compute SHA-256 over the preserved exact instruction
-bytes. A later content change creates a new revision and hash. This identity
-is an execution record, not a fabricated research `Task`.
+Before any side effect from a direct instruction, record its trusted
+user-message event id when exposed. When cross-session binding or a protocol
+requires exact-byte identity, preserve the instruction bytes, revision and
+SHA-256. Otherwise use the event id, or a run-local instruction id if no trusted
+event id is exposed. Record changes to the instruction. This identity is an
+execution record, not a fabricated research `Task`.
 
 ## Orchestration for large implementation tasks
 
@@ -87,8 +88,8 @@ session ledger described by Code Orchestration Mode.
 
 1. Read the instruction fully; extract scope, deliverables, exact paths,
    constraints, non-goals, and acceptance criteria. Preserve a Task's supplied
-   identity. For a direct instruction, create the content-addressed identity
-   above. Read referenced decision/reference artifacts.
+   identity. For a direct instruction, record its identity as above. Read
+   referenced decision/reference artifacts.
 2. Inspect the current code before changing it (roles.md §3).
 3. Ambiguity or conflict with repo reality → report per roles.md §7 before
    writing code (plan-then-execute gating, roles.md §4).

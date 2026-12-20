@@ -1,6 +1,6 @@
 {
   "name": "human-ai-code-agent-kit",
-  "version": "1.5.1+codex",
+  "version": "1.5.3+codex",
   "description": "suit-for-code-agent: Project-runbook workflows for implementation, experiments, evaluation, compute operations, code inspection, long-term runs, and node-to-node handoff and takeover, with guided execution by default.",
   "author": {
     "name": "llm-skill-merchant maintainers"

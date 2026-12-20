@@ -60,6 +60,12 @@ arguments → list subcommands plus which runs already have metrics, ask which.
    failed.
 
 ### compare
+
+Check actual sample pairing, denominators, data splits and measurement
+definitions before drawing comparisons. Reuse valid evidence for unchanged
+static inputs. Recheck relevant changes and live conditions. Preserve
+project-required evaluation checks.
+
 Read `## Comparison`. Run the doc's comparison tool, then check the doc's
 hazard conditions (e.g. dataset-consistency flags) BEFORE presenting numbers;
 if a hazard fires, the warning leads the reply. Present the table and the

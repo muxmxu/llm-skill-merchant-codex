@@ -69,17 +69,21 @@ artifact solely for orchestration unless the parent instruction authorizes it.
 Record the parent once:
 
 - `parent_kind`: `task` or `human_instruction`;
-- `parent_id`, `parent_revision`, and exact `parent_sha256`;
+- `parent_id`, and `parent_revision` and exact `parent_sha256` when required
+  for the parent binding;
 - parent `manifest_id` and `manifest_sha256` when dispatch supplied them;
 - unique `run_id`;
 - baseline commit/tree identity, dirty paths, and hashes for pre-existing
   in-scope changes.
 
-For a direct instruction, use the trusted user-message event id when the
-runtime exposes one. Otherwise create a run-local `parent_id`, set
-`parent_revision: 1`, preserve the exact authenticated message bytes, and hash
-those bytes. Later content changes increment the revision and replace the
-hash. Do not mistake displayed terminal text for an authenticated message.
+For a formal task, preserve its required revision and exact hash. For a direct
+instruction, use a trusted user-message event id when exposed. A same-session
+instruction needs no additional hash unless a protocol requires it. When
+cross-session binding or a protocol requires exact-byte identity, preserve the
+authenticated message bytes, revision and hash. Without a trusted event id,
+assign a run-local `parent_id` and use that binding when necessary. Record
+later changes, incrementing the revision and replacing the hash where used.
+Do not mistake displayed terminal text for an authenticated message.
 
 Record every module attempt with:
 
@@ -175,9 +179,12 @@ When the user pauses or changes the parent instruction:
    partial writes, and external processes.
 3. Do not delete partial work or stop external processes without separate
    authority and the applicable safety contract.
-4. If task content changed, record a new parent revision/hash and mark affected
-   old attempts `superseded`. Unaffected results may survive only when their
-   dependency and interface identities remain exact.
+4. If the parent instruction changed, record its new binding under the ledger
+   rules: use a new trusted event id or run-local revision for an ordinary
+   direct instruction, and preserve the required revision and hash for formal
+   content-bound instructions. Mark affected old attempts `superseded`.
+   Unaffected results may survive only when their dependency and interface
+   identities remain exact.
 5. Resume through new `ready` or `running` records. Reject late stale results.
 
 A correction or retry always receives a new `attempt_id`. Before dispatch,
@@ -191,6 +198,15 @@ otherwise report the blocker unless the authenticated parent instruction
 explicitly authorizes another bounded try.
 
 ## Verification and integration
+
+The plan assigns acceptance checks to owners. Later roles independently assess
+the coverage and correctness of available raw outputs and check logic.
+Independence need not mean repeating a full check. For unchanged inputs,
+schedule at most one complete validation across tools and roles when needed.
+Repeat when explicitly required, relevant content changes, or evidence is
+missing or contradictory. For a known change recheck affected items and
+conclusions. If its scope is uncertain, check enough to restore confidence.
+Keep project-mandated tests and final integration checks.
 
 - Record each validation command, exit status, evidence location, module
   attempt, dependency/interface identities, and exact tree or diff identity.
