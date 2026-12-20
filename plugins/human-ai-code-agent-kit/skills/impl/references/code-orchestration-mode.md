@@ -51,11 +51,11 @@ Run these phases:
 2. **Decompose** — define modules, dependencies, ownership, acceptance, and
    validation before spawning writers.
 3. **Implement** — run only ready modules with disjoint writes and resources.
-4. **Verify** — bind semantic and mechanical evidence to exact attempts and
-   code identities.
+4. **Verify** — bind semantic and mechanical evidence to attempts and code identities
+   where required by the protocol or integration risk.
 5. **Integrate** — stop writers, then use the single authorized final-tree
    writer (the executor main session or its named integration agent) to
-   reconcile the tree and run current-tree module plus end-to-end checks.
+   reconcile the tree and run checks appropriate to integration risk and mandatory requirements.
 6. **Report** — release `COMPLETE`, `BLOCKED`, or `INCOMPLETE` under the rules
    below.
 
@@ -209,7 +209,8 @@ conclusions. If its scope is uncertain, check enough to restore confidence.
 Keep project-mandated tests and final integration checks.
 
 - Record each validation command, exit status, evidence location, module
-  attempt, dependency/interface identities, and exact tree or diff identity.
+  attempt, and relevant dependency/interface identities; use exact tree or diff
+  identity when required by the protocol or integration risk.
 - Call a check **independent** only when `reviewer_agent_id` differs from the
   writer for that attempt. If no such reviewer exists, record `self-review` or
   `NOT RUN`; neither is an independent `PASS`.
@@ -221,8 +222,8 @@ Keep project-mandated tests and final integration checks.
 - Stop all implementation writers before final integration. The executor main
   or its one named integration agent is the only final-tree writer, as allowed
   by the resolved workspace contract. Recheck path ownership, inspect the
-  complete diff, rerun affected module checks on the final tree, then run
-  end-to-end checks.
+  complete diff, and run affected module and end-to-end checks when needed
+  for integration risk or required by the project. Reuse valid evidence.
 - Never integrate a stale attempt, an unverified required module, or an
   unowned/unauthorized change.
 
@@ -233,7 +234,7 @@ Report `COMPLETE` only when all of these are true:
 - every required module has a current `succeeded` attempt;
 - module acceptance and every required independent check pass against current
   identities, or a parent-manifest check has a valid canonical waiver;
-- final-tree module and end-to-end checks pass;
+- required final-tree and integration checks pass;
 - no unresolved owned-path conflict, unowned task attribution, unauthorized
   change, or unwaived required `FAIL` or `NOT RUN` remains.
 

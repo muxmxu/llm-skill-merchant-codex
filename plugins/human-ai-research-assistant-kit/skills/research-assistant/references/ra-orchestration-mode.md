@@ -54,8 +54,8 @@ modify code, perform production execution, or duplicate an assigned endpoint.
   round when an answer materially changes the artifact or research direction.
 - Before dispatch, name the intended output, audience, source paths, evidence
   standard, non-goals, and acceptance criteria.
-- Current-state evidence may be delegated as a read-only investigation. The
-  main session still checks the returned claims against cited files before use.
+- Current-state evidence may be delegated as a read-only investigation. Judge
+  the relevant raw evidence independently without repeating unchanged checks.
 
 ## Dispatch discipline
 
@@ -77,12 +77,12 @@ modify code, perform production execution, or duplicate an assigned endpoint.
 
 ## Quality defaults
 
-Every substantive artifact receives an adversarial check before delivery:
+Choose checks proportionate to risk and the decision they support. Independent review is required where the applicable contract requires it; do not automatically spawn an agent for routine work:
 
 - Check for excessive requirements as well as omissions. Reuse available
   evidence while independently judging its scope and correctness. Identify
   unresolved items in the handoff.
-- Re-derive quoted numbers from the named source file.
+- Independently verify critical research numbers from primary evidence; reuse valid evidence for routine claims.
 - Compare before and after state when files were changed.
 - Check that the producer stayed within scope and preserved the target
   artifact's audience and abstraction level.
