@@ -118,7 +118,7 @@ AI-side review has two lenses:
 
 Then the human does the final pass. For a dispatched batch, declare mechanical
 scope/build checks, semantic decision-faithfulness review, and the human final
-pass as explicit gates in the immutable dispatch manifest. Reuse the gate
+pass as explicit gates of the dispatch. Reuse the gate
 records and release rules in `task-dispatch.md`; do not create a second review
 state machine in the roadmap. Finish with
 `python3 scripts/validate_revision_roadmap.py <roadmap> --phase complete`.
@@ -217,7 +217,7 @@ Every comment is exactly one of:
    terminal (`done` / `wont-fix`) or `awaiting-human` state; only the agent
    named in `last-touched-by:` may transition it. `confirmed` alone never
    authorizes execution when a dispatch for that item is already live. For a
-   dispatched batch, the watcher owner updates the mutable roadmap from
+   dispatched batch, the dispatching session updates the mutable roadmap from
    acknowledgement and report evidence; the executor writes its append-only
    runtime records and does not concurrently edit the roadmap.
 6. **Commits carry no AI co-author line.** No `Co-Authored-By` trailer. Commit
@@ -228,9 +228,9 @@ Every comment is exactly one of:
 8. **Freeze decisions before dispatch.** The mutable roadmap cannot be the
    content-addressed parent authority because its runtime statuses keep
    changing. Freeze the ready decisions into an immutable snapshot and bind
-   the Task to that snapshot's exact SHA-256. If any decision or answer changes
+   the Task to that snapshot. If any decision or answer changes
    afterward, reset `gate_state: gating`, increment `decision_revision`,
-   supersede affected task/manifest revisions, and freeze a new snapshot after
+   supersede affected task revisions, and freeze a new snapshot after
    fresh human approval.
 9. **Re-resolve anchors after every prior edit.** Line numbers are intake
    hints, not permission to edit whatever later occupies that line. Match the
@@ -260,24 +260,19 @@ Codex pipeline:
    Do not edit this snapshot after hashing it. Then record its path and hash
    back in the mutable roadmap's `decision_snapshot:` field.
 2. Derive a Task per `task-writing.md`. Use
-   `parent_authority_kind: decision`, the snapshot path as
-   `parent_authority_ref:`, its `decision_revision` as
-   `parent_authority_revision:`, and its exact SHA-256 as
-   `parent_authority_sha256:`. In-scope is the confirmed items; out-of-scope is
+   `parent_authority_kind: decision` and the snapshot path as
+   `parent_authority_ref:`. In-scope is the confirmed items; out-of-scope is
    every other roadmap item and all unrelated manuscript text.
-3. Run the immutable Task through `task-dispatch.md` unchanged. The dispatch
-   manifest binds the Task, snapshot authority, approval event, both execution
-   contracts, endpoint, transport, watcher, and all release gates. Declare
-   objective gates for confirmed-item scope, decision faithfulness, a clean
-   manuscript build, and the human final pass. Assign owners and waivability
-   under the normative gate protocol; never turn `FAIL` or `NOT RUN` into
-   `PASS`.
+3. Run the Task through `task-dispatch.md` unchanged. Declare objective gates
+   for confirmed-item scope, decision faithfulness, a clean manuscript build,
+   and the human final pass. Assign owners and waivability under the normative
+   gate protocol; never turn `FAIL` or `NOT RUN` into `PASS`.
 4. **Keep status layers separate, with one roadmap writer.** Runtime states
    (`received | accepted | in_progress | ...`) remain in append-only
    acknowledgement records per `code-agent-execution.md`; do not copy them
-   into the roadmap. Once dispatch owns the batch, its `watcher_owner` marks
+   into the roadmap. Once dispatch owns the batch, the dispatch owner marks
    those roadmap items `in-progress`. The executor does not edit the roadmap.
-   On verified return, the watcher owner reflects each result as `done`,
+   On verified return, the dispatch owner reflects each result as `done`,
    `blocked-build` for a build failure, or `question` for another
    human-resolvable block. If delivery or validation blocks before any side
    effect, restore the affected items to `confirmed` with a short `note:` and

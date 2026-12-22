@@ -54,18 +54,30 @@ one-line current state (newest run dir, any live training) and ask which.
 
 ### launch
 
-Reuse valid evidence for unchanged static inputs. Before launch recheck live
-resources, paths and the risk of a duplicate launch. Perform every
-project-required pre-flight item.
+Run the project's pre-flight once per launch, immediately before it: live
+resources, paths, and the risk of a duplicate launch included. Checks that
+already passed during implementation (unit tests, review) are not repeated
+here. Before a long job, also run every later automatic stage once, through the
+same script, on an existing checkpoint (or one from a minimal training run) and
+a few samples; this comes before any hash or document check. A rehearsal
+failure in a script the executor wrote for this task (chain or driver) is fixed
+and that stage rehearsed again; project code, configs, data and metric
+definitions remain the user's call. Once the chain is running, a failed stage
+does not hold back a later GPU stage that does not use its output, unless the
+human or the task names it a gate.
 
 1. Read the doc's `## Launch`, `## Pre-flight checklist`, `## Environments`.
 2. Determine target environment (default local unless the user says otherwise).
-3. Run EVERY pre-flight item; print a pass/fail line per item. Any failure →
+3. Run each pre-flight item once; print a pass/fail line per item. Any failure →
    stop and explain; do not fix-and-proceed.
 4. Show the user: the fully resolved command (env vars included), the label,
    and the config diff versus the doc-named baseline config.
-5. Confirm authorization coverage → execute per the doc → verify the run appeared per
-   `## Run directory layout` → report run dir + log path + how to watch.
+5. Confirm authorization coverage → execute per the doc. A job expected to take
+   more than 5 minutes is started, as one whole chain (training and the
+   evaluations after it), with the job command named by the workspace contract;
+   without that command, tell the user before starting that nothing will wake
+   this session. Verify the run appeared per `## Run directory layout`, report
+   run dir + log path, and end the turn.
 
 ### status
 Execute the commands in `## Monitoring & health`; interpret output against the
@@ -73,11 +85,9 @@ doc's healthy/sick signals; reply with one compact status block (process/
 container state, newest log tail, GPU, newest run dir).
 
 ### watch
-Read `references/watch.md`. Summary: not a daemon — prefer a background,
-read-only watcher script (~270 s cadence) that exits with a labeled reason on
-anomaly or completion; then diagnose and notify the user (push notification if
-available). Never auto-stop a run on anomaly — report and ask. The watcher
-writes only to the session scratchpad and never sends signals.
+Read `references/watch.md`. Do not wait inside the turn; the job command named
+by the workspace contract wakes the session. Never auto-stop a run on anomaly —
+report and ask.
 
 ### stop
 Read `## Stop / Interrupt / Resume`. Enumerate PID files per the doc; none →

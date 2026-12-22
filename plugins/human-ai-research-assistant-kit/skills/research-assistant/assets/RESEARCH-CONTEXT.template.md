@@ -67,8 +67,8 @@ Delivery modes:
 - bus repo + remote, if used
 - authenticated human-approved direct transports + allowed roots/APIs
 
-Handoff ledger:
-- append-only dispatch-manifest location + manifest-id convention
+Dispatch records:
+- private location for task/revision, authorization and review records
 
 Endpoints:
 - endpoint id; address/session; transport; harness; assignment state
@@ -77,16 +77,16 @@ Authentication:
 - trusted main-conversation or authenticated human-message event references
 
 Artifact paths:
-- ACK, completion report, gate record, and result-signal conventions for each mode
+- ACK, completion report and gate record conventions for each mode
 
 Safe kickoff:
-- native argv or structured API that carries only the allowlisted payload from
-  task-dispatch.md; never shell source
+- code-agent launch command, or a native argv or structured API that carries
+  only the allowlisted payload from task-dispatch.md; never shell source
 
 Watcher:
-- watcher-owner convention
-- structured/literal-input nudge transport + allowlisted token ids
-- readiness source proving the pane is an agent prompt, never a shell
+- job command that runs a long command in the background and wakes the session
+- structured/literal-input nudge transport + allowlisted token ids; a nudge
+  reaches only an agent prompt, never a shell
 
 Execution workspace:
 - batch-directory and branch conventions

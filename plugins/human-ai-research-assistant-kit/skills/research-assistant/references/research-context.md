@@ -72,22 +72,23 @@ Required only by the dispatch protocol (`task-dispatch.md` /
 `code-agent-execution.md`); other modes ignore it. It must define:
 
 - **contracts** — paths to both `task-dispatch.md` and
-  `code-agent-execution.md`; dispatch records bind each path, version, and exact
-  SHA-256;
+  `code-agent-execution.md`;
 - **delivery modes** — bus configuration when used, plus every authenticated
   human-approved direct transport and its allowed roots or structured API;
-- **handoff ledger** — append-only manifest location and identifier
-  convention;
+- **dispatch records** — private location for task/revision, authorization and
+  review records;
 - **endpoints** — address/session, transport, harness, and assignment state;
 - **authentication** — trusted main-conversation or authenticated
   human-message event references accepted for approval and overrides;
-- **artifact paths** — acknowledgement, completion-report, gate-record, and
-  result-signal conventions for bus and direct modes;
-- **safe kickoff** — a structured argv/API mechanism that carries only the
-  fixed allowlisted payload from `task-dispatch.md`, never shell source;
-- **watcher** — watcher ownership plus the structured/literal-input nudge
-  transport, allowlisted token ids, readiness check, and rule that a nudge may
-  reach only an agent prompt, never a shell;
+- **artifact paths** — acknowledgement, completion-report and gate-record
+  conventions for bus and direct modes;
+- **safe kickoff** — the code-agent launch command, or a structured argv/API
+  mechanism that carries only the fixed allowlisted payload from
+  `task-dispatch.md`, never shell source;
+- **watcher** — the job command that runs a long command in the background and
+  wakes the session, plus the structured/literal-input nudge transport,
+  allowlisted token ids, and the rule that a nudge may reach only an agent
+  prompt, never a shell;
 - **execution workspace** — batch-directory and branch conventions.
 
 A bus is the default when configured, but it is not mandatory for a direct

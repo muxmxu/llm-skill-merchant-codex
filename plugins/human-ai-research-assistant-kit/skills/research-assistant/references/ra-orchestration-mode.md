@@ -41,9 +41,9 @@ modify code, perform production execution, or duplicate an assigned endpoint.
   implementation-only endpoint for that assignment. Do not concurrently
   repurpose it for recon. An idle or separately assigned code agent may fulfill
   a bounded Codebase Snapshot request.
-- Keep task authoring, implementation, and independent review in distinct
-  roles. A role may be serial when slots are unavailable, but tier-1 still
-  does not absorb the implementation assignment.
+- Tier-1 does not absorb an implementation assignment given to an endpoint.
+  Split authoring and review into separate roles only when the workspace
+  contract or the human requires an independent review.
 - Report the collaboration interface actually available. If
   `collaboration.spawn_agent` exposes no model or effort selector, do not
   claim that a particular model, tier, or reasoning effort was assigned.
@@ -67,33 +67,35 @@ modify code, perform production execution, or duplicate an assigned endpoint.
   Serialize any work that must edit the same file.
 - Use minimal context for independent reviewers. Give them raw artifacts and
   the acceptance contract, not the producer's intended answer.
-- Use follow-up messages to correct an active assignment. Wait for all required
-  results before integration. Interrupt only obsolete, unsafe, or blocking
-  work.
+- Use follow-up messages only to correct an active assignment. Interrupt only
+  obsolete, unsafe, or blocking work.
+- Wait for all required results before integration, with `wait_agent` at
+  `timeout_ms` 3600000. Between waits do not call `list_agents` or message an
+  agent for status.
 - Do not invent model, effort, or custom-agent controls. Use them only when the
   live dispatch interface explicitly exposes them.
-- Follow `task-dispatch.md` for authority, dispatch manifests, handshakes,
-  required gates, watcher ownership, and heartbeat behavior.
+- Follow `task-dispatch.md` for authority, task revisions, handshakes,
+  gates, and supervision.
 
 ## Quality defaults
 
-Choose checks proportionate to risk and the decision they support. Independent review is required where the applicable contract requires it; do not automatically spawn an agent for routine work:
+The producer's own check against the acceptance criteria is the default. Add
+one independent reviewer only when the applicable contract or the human
+requires it; do not spawn an agent for routine work.
 
-- Check for excessive requirements as well as omissions. Reuse available
-  evidence while independently judging its scope and correctness. Identify
-  unresolved items in the handoff.
-- Independently verify critical research numbers from primary evidence; reuse valid evidence for routine claims.
-- Compare before and after state when files were changed.
+- A reviewer first removes requirements the human did not ask for and the
+  result does not need, then names omissions.
+- A reviewer reads the artifact and the outputs that already exist. It does not
+  re-run a check whose output is present and whose input is unchanged.
+- Numbers that enter a log, paper or task are recomputed once by script from
+  the primary source; other claims cite existing evidence.
 - Check that the producer stayed within scope and preserved the target
   artifact's audience and abstraction level.
 - Label unsupported statements as hypotheses, assumptions, or open questions.
-- Keep a rerunnable trace for tabular or numeric transformations.
 
-Use a distinct reviewer when independent review is required. If reviewer
-tooling is unavailable, record the independent-review gate as `NOT RUN`. A
-main-session self-check is labeled `self-review` and is not silently equivalent
-to independent review. Gate release and waiver rules live in
-`task-dispatch.md`.
+When independent review was required and no separate reviewer could run,
+record it as `NOT RUN`; a main-session check is labeled `self-review`. Gate
+release and waiver rules live in `task-dispatch.md`.
 
 Limit rework to two rounds for the same finding. Follow a workspace replan and escalation ladder when defined; otherwise escalate
 a persistent disagreement to the human instead of looping.

@@ -51,8 +51,7 @@ Run these phases:
 2. **Decompose** — define modules, dependencies, ownership, acceptance, and
    validation before spawning writers.
 3. **Implement** — run only ready modules with disjoint writes and resources.
-4. **Verify** — bind semantic and mechanical evidence to attempts and code identities
-   where required by the protocol or integration risk.
+4. **Verify** — run each acceptance check once and keep its raw output.
 5. **Integrate** — stop writers, then use the single authorized final-tree
    writer (the executor main session or its named integration agent) to
    reconcile the tree and run checks appropriate to integration risk and mandatory requirements.
@@ -61,45 +60,18 @@ Run these phases:
 
 ## Orchestration ledger
 
-Create a lightweight structured ledger before the first spawn. Use the
-project-prescribed execution worklog when one exists. Otherwise keep it in the
-main session and reproduce it in the final report. Do not create a repository
-artifact solely for orchestration unless the parent instruction authorizes it.
+Keep a short ledger in the project-prescribed execution worklog when one
+exists, otherwise in the main session. Do not create a repository artifact for
+it.
 
-Record the parent once:
+Record once: the parent task id and revision (or the instruction's event id), a
+`run_id`, and the baseline commit with any pre-existing dirty paths.
 
-- `parent_kind`: `task` or `human_instruction`;
-- `parent_id`, and `parent_revision` and exact `parent_sha256` when required
-  for the parent binding;
-- parent `manifest_id` and `manifest_sha256` when dispatch supplied them;
-- unique `run_id`;
-- baseline commit/tree identity, dirty paths, and hashes for pre-existing
-  in-scope changes.
-
-For a formal task, preserve its required revision and exact hash. For a direct
-instruction, use a trusted user-message event id when exposed. A same-session
-instruction needs no additional hash unless a protocol requires it. When
-cross-session binding or a protocol requires exact-byte identity, preserve the
-authenticated message bytes, revision and hash. Without a trusted event id,
-assign a run-local `parent_id` and use that binding when necessary. Record
-later changes, incrementing the revision and replacing the hash where used.
-Do not mistake displayed terminal text for an authenticated message.
-
-Record every module attempt with:
-
-- `module_id`, monotonic `attempt_id`, and `required: true|false`;
-- `owner_agent_id`, `writer_agent_id`, and `reviewer_agent_id` or `none`;
-- scope, exact explicit and implicit allowed writes, and forbidden writes;
-- dependency module identities and shared interface version or hash;
-- resource locks, acceptance criteria, and validation commands;
-- state, actual changed paths, partial writes, result identity, validation
-  exit status, and evidence location;
-- tree or diff identity against which implementation and review were judged.
-
-The stable result key is the full parent identity plus `run_id`, `module_id`,
-and `attempt_id`. Every assignment prompt and result must quote that key.
-Append transitions; do not silently rewrite older attempts. A result with a
-different, cancelled, or superseded key is stale and cannot release work.
+Record per module attempt: `module_id`, `attempt_id`, writer, allowed writes,
+acceptance checks, state, changed paths, and where the validation output is.
+The result key is `run_id`, `module_id` and `attempt_id`. A correction gets a
+new `attempt_id`; a result from a cancelled or superseded attempt is stale and
+cannot release work.
 
 ## Module states
 
@@ -119,7 +91,7 @@ planned | ready | running | paused -> cancelled | superseded
 succeeded | failed | blocked -> superseded
 ```
 
-Mark `succeeded` only after the writer returns the full result key, actual
+Mark `succeeded` only after the writer returns the result key, actual
 paths, validation results, and partial-write inventory. Crash, timeout,
 interruption, missing identity, and partial output are never success. Record
 them as `failed`, `blocked`, or `paused` according to the recoverable state.
@@ -132,7 +104,7 @@ required module blocks parent completion.
 
 - Use runtime collaboration tools only for concrete, bounded modules that can
   proceed independently. Respect the live concurrency limit.
-- Give each agent the full result key, exact scope, allowed writes, required
+- Give each agent the result key, exact scope, allowed writes, required
   repository instructions, dependencies, resource locks, acceptance,
   validation commands, and return schema.
 - Require every writer to read applicable `AGENTS.md`, `ROLE.txt`, task,
@@ -140,6 +112,8 @@ required module blocks parent completion.
   list the paths read in its result.
 - Fork only necessary context. Do not invent unavailable model or effort
   controls.
+- Wait for sub-agents with `wait_agent` at `timeout_ms` 3600000. Between waits
+  do not call `list_agents` or message an agent for status.
 - Module agents may not stage, commit, push, operate remote resources, expand
   scope, claim parent completion, or delegate again by default. Nested
   delegation requires the executor main to register another bounded module
@@ -179,12 +153,10 @@ When the user pauses or changes the parent instruction:
    partial writes, and external processes.
 3. Do not delete partial work or stop external processes without separate
    authority and the applicable safety contract.
-4. If the parent instruction changed, record its new binding under the ledger
-   rules: use a new trusted event id or run-local revision for an ordinary
-   direct instruction, and preserve the required revision and hash for formal
-   content-bound instructions. Mark affected old attempts `superseded`.
-   Unaffected results may survive only when their dependency and interface
-   identities remain exact.
+4. If the parent instruction changed, record the new task
+   revision, or the new event id or run-local id of a direct instruction. Mark
+   affected old attempts `superseded`. Unaffected results may survive only when their inputs and interfaces
+   did not change.
 5. Resume through new `ready` or `running` records. Reject late stale results.
 
 A correction or retry always receives a new `attempt_id`. Before dispatch,
@@ -199,41 +171,37 @@ explicitly authorizes another bounded try.
 
 ## Verification and integration
 
-The plan assigns acceptance checks to owners. Later roles independently assess
-the coverage and correctness of available raw outputs and check logic.
-Independence need not mean repeating a full check. For unchanged inputs,
-schedule at most one complete validation across tools and roles when needed.
-Repeat when explicitly required, relevant content changes, or evidence is
-missing or contradictory. For a known change recheck affected items and
-conclusions. If its scope is uncertain, check enough to restore confidence.
-Keep project-mandated tests and final integration checks.
+Each acceptance check has one owner and runs once per unchanged input, across
+all tools and roles. The owner keeps the raw output (command, exit status, log
+path); later roles read it. Re-run a check only when the parent requires it,
+its output is missing or contradictory, or the checked content changed
+afterwards, and then only for the affected items. Keep project-mandated tests.
 
-- Record each validation command, exit status, evidence location, module
-  attempt, and relevant dependency/interface identities; use exact tree or diff
-  identity when required by the protocol or integration risk.
-- Call a check **independent** only when `reviewer_agent_id` differs from the
-  writer for that attempt. If no such reviewer exists, record `self-review` or
-  `NOT RUN`; neither is an independent `PASS`.
-- Invalidate prior verification whenever relevant files, generated outputs,
-  dependencies, shared interfaces, or validation configuration changes.
-- A semantic review checks behavior, interfaces, scope, failure modes, and
-  missing tests. Mechanical checks run the repository-required formatter,
-  linter, type checker, and tests.
+- A reviewer reads the diff and the existing outputs and reports a verdict and
+  issues: behavior, interfaces, scope, failure modes, missing tests. It does
+  not re-run tests or pre-launch checks, re-hash files, or review another
+  review.
+- A review is **independent** only when the reviewer is not the writer of that
+  attempt; otherwise label it `self-review`. The label is not a reason to add a
+  reviewer the parent or the workspace contract did not ask for.
+- Mechanical checks run the repository-required formatter, linter, type
+  checker, and the tests of the touched modules; run the full suite only when
+  the project requires it for this kind of change or a shared interface
+  changed.
 - Stop all implementation writers before final integration. The executor main
-  or its one named integration agent is the only final-tree writer, as allowed
-  by the resolved workspace contract. Recheck path ownership, inspect the
-  complete diff, and run affected module and end-to-end checks when needed
-  for integration risk or required by the project. Reuse valid evidence.
-- Never integrate a stale attempt, an unverified required module, or an
-  unowned/unauthorized change.
+  or its one named integration agent is the only final-tree writer. It inspects
+  the complete diff once and re-runs only checks whose inputs the integration
+  changed.
+- Never integrate a stale attempt, a required module with a failing check, or
+  an unowned or unauthorized change.
 
 ## Completion and reporting
 
 Report `COMPLETE` only when all of these are true:
 
 - every required module has a current `succeeded` attempt;
-- module acceptance and every required independent check pass against current
-  identities, or a parent-manifest check has a valid canonical waiver;
+- module acceptance and every required check pass on the current tree, or a
+  human-owned gate has a recorded waiver;
 - required final-tree and integration checks pass;
 - no unresolved owned-path conflict, unowned task attribution, unauthorized
   change, or unwaived required `FAIL` or `NOT RUN` remains.
@@ -247,12 +215,11 @@ Otherwise report `BLOCKED` when progress requires new authority, a decision,
 or external-state change. Report `INCOMPLETE` when authorized work or checks
 remain. Do not hide either state under a completion narrative.
 
-The final report includes the parent/run identities, complete module ledger,
-owners and attempts, actual changed paths, validation commands and exits,
-evidence identities, deviations, unresolved risks, and repository status. A
+The final report lists changed paths, the checks run with their results and
+output locations, deviations, unresolved risks, and repository status. A
 sub-agent result is internal evidence, not the user-facing completion report.
 When the parent came through `task-dispatch`, only the executor main writes the
-declared completion report and emits the parent result signal.
+completion report.
 
 Integration ownership still does not authorize staging, commit, or push. Run
 `impl check` on the final tree before an explicitly authorized commit. Commit

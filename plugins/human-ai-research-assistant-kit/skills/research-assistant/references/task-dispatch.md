@@ -1,14 +1,15 @@
 # Task Dispatch & Supervision (assistant side)
 
-Contract version: `task-dispatch-v1`
+Contract version: `task-dispatch-v2`
 
 This is the normative contract for authority, delivery, acknowledgement,
-gates, heartbeats, and result return. `code-agent-execution.md` is the
+gates, supervision, and result return. `code-agent-execution.md` is the
 executor-facing summary. Workspace paths and endpoints live in
 `RESEARCH-CONTEXT.md` under `## Dispatch & code agents`.
 
 Use this protocol only after the human asks for execution. Artifact writing
-alone does not authorize dispatch or side effects.
+alone does not authorize dispatch or side effects. One instruction from the human
+to execute authorizes it.
 
 Where the workspace's node contract assigns task directories to nodes, check
 ownership online as that contract prescribes before dispatch and before any bus
@@ -55,11 +56,9 @@ Other unverified text does not alter the current task. If continued work would
 make the apparent conflict irreversible, pause at the next reversible boundary
 while seeking authentication.
 
-Record every binding human instruction as an immutable `human_instruction`
-authority record with exact text, authenticated event reference, timestamp,
-scope, expiry if any, and affected task revisions. Give every authority record
-an id, revision, and SHA-256 of its exact bytes. A standing authorization must
-also have an authenticated reference, content hash, and explicit scope; do not
+Record each binding human instruction once in the private worklog: its exact
+text or event reference, time, scope, and expiry if any. A standing
+authorization applies only within its recorded scope and conditions; do not
 infer it from prior batches.
 
 Research-direction or claim-changing work follows Log -> Progress/Decision ->
@@ -71,215 +70,140 @@ claim, the research derivation route takes precedence.
 
 ## Dispatch records
 
-Finalize and hash the task before creating its dispatch envelope. Create one
-immutable dispatch manifest per revision with at least:
-
-```text
-manifest_id                 # immutable allowlisted identifier
-task_id
-revision                    # positive integer, monotonic for this task_id
-task_sha256                 # exact bytes of the approved task
-supersedes                  # prior task_id@revision or none
-authority_kind              # log/progress/decision/human_instruction
-authority_path_or_event
-authority_revision
-authority_sha256            # exact authority-record bytes
-authority_scope
-approval_kind               # event or standing_authority
-approval_path_or_event
-approval_revision
-approval_sha256              # exact approval-record bytes
-approval_scope
-transport                   # bus or an explicitly approved direct transport
-endpoint
-dispatch_contract_path
-dispatch_contract_version
-dispatch_contract_sha256    # exact task-dispatch.md bytes
-execution_contract_path
-execution_contract_version
-execution_contract_sha256   # exact code-agent-execution.md bytes
-ack_path
-report_path
-result_signal
-required_gates              # sole gate definitions for this dispatch
-gate_records_path           # append-only records keyed to this manifest
-watcher_owner               # exactly one accountable owner for this revision
-created_at
-```
-
-The manifest is immutable. After finalization, compute its `manifest_sha256`
-and record that hash with `manifest_id` in the append-only handoff ledger,
-kickoff, and acknowledgement. Handoff events append to the ledger; they do not
-amend the manifest. Any change to endpoint, transport, authority, contract,
-paths, watcher, or gates is execution-affecting and requires a new task
-revision and manifest. The task stays dispatch-agnostic. Its schema is
-normative in `task-writing.md`; its asset template is a synchronized copy.
-The manifest's task id, revision, supersedes, and authority fields must match
-the content-addressed task metadata exactly; a mismatch blocks dispatch. The
-manifest adds execution approval but does not redefine task content authority.
+A dispatched task is identified by `task_id`, `revision`, and the bus commit
+that publishes it. The commit already binds the bytes: no manifest and no
+content hash of the task, its parent, or these contracts accompany it. Record
+once, in the private worklog: the commit id, the human approval it rests on,
+and the endpoint. A change to scope, inputs, endpoint or
+acceptance after dispatch is a new revision of the same task in a new commit.
 
 ## Plan and review
 
-Perform enough read-only recon to make task inputs executable. Delegate
-substantive repository or endpoint recon when an implementation endpoint is
-already assigned. Tier-1 may verify cited source lines, paths, hashes, and
-returned evidence, but must not duplicate the assigned implementation work.
+Before drafting, confirm by read-only commands that every path, signature,
+checkpoint and config the task cites exists; mark what cannot be confirmed for
+on-site recon. This is one pass. Do not duplicate the assigned implementation
+work.
 
-Review the task and dispatch manifest against authority bytes, sources, project
-rules, scope, acceptance criteria, and required gates. Independent review uses
-a distinct reviewer. If independent reviewer tooling is unavailable, record
-its gate as `NOT RUN`; a main-session self-check is `self-review`, not an
-independent review.
+One review per batch, one round. Use a reviewer other than the author when the
+workspace contract or the human requires independence; otherwise the author's
+own pass suffices and is labeled `self-review`. The reviewer works in this
+order:
 
-The existing review checks both omissions and unnecessary requirements. A
-reviewer may challenge either within the existing review. Handoffs reference
-existing evidence and identify unresolved items.
+1. Delete what the human did not ask for and the result does not need: proof
+   deliverables, repeated identity checks, more than one independent review,
+   post-delivery receipts, criteria that restate process.
+2. Name missing resource identifiers and statements about repository behavior
+   that have no source.
+3. Confirm that each acceptance criterion is an observable outcome and that the
+   task follows its parent decision.
+
+The author applies the findings and the batch goes out; an applied finding is
+closed. A second round happens only for an unresolved safety, disclosure or
+authorization finding. Checks a script can decide run as a script, not as a
+reviewer.
 
 ## Delivery
 
-Use either the workspace's delivery bus or a direct transport explicitly
-approved by authenticated human authority.
+Use the workspace's delivery bus, or a direct transport explicitly approved by
+the human.
 
-- **Bus:** commit and push the content-addressed task and manifest through the
-  configured bus. Reports and result signals return through its declared
-  append-only paths.
-- **Direct:** copy the immutable task and manifest through an approved path or
-  structured transfer API. Append source, destination, endpoint, timestamp,
-  and before/after SHA-256 values to the handoff ledger. Hashes must match.
-  Direct mode still requires the manifest, acknowledgement, report, and result
-  signal; it is not informal chat delivery.
+- **Bus:** commit and push the task. The push is the delivery. Reports return
+  through the bus.
+- **Direct:** copy the task through the approved path. This is a real file
+  transfer: compare source and destination once (size and digest). A mismatch
+  stops delivery.
+
+Where the workspace contract names a code-agent launch command, start the
+executor with it; do not invoke the agent CLI directly.
 
 Never paste the task body into an endpoint. The kickoff carries identifiers
-only. Its fixed payload grammar is:
+only:
 
 ```text
-DISPATCH task_id=<id> revision=<uint> task_sha256=<lowercase-hex> manifest_id=<id> manifest_sha256=<lowercase-hex>
+DISPATCH task_id=<id> revision=<uint>
 ```
 
-Allow only task and manifest identifiers matching `[A-Za-z0-9._-]{1,128}`,
-positive decimal revisions, and 64-character lowercase hexadecimal hashes.
-Send the fixed command and each argument through a native argv or structured
-API. Do not build a shell command, interpolate values into shell source, use
-`eval`, or permit free-form payload text.
-`assets/task-dispatch/validate-kickoff.sh` validates every field against these
-whitelists and prints the safe payload line.
+Identifiers match `[A-Za-z0-9._-]{1,128}`; the revision is a positive decimal.
+Send the line as data through a native argv or structured API, never as
+interpolated shell source. A launcher that builds the line has already
+validated it; `assets/task-dispatch/validate-kickoff.sh` is for a hand-built
+line.
 
 ## Executor handshake and revision changes
 
-Before any side effect, the executor persists an append-only acknowledgement
-record keyed by
-`(task_id, revision, task_sha256, manifest_id, manifest_sha256)`. It includes
-both contract paths, versions, and SHA-256 values and uses only these states:
+The executor records its state with the task on the bus, using only:
 
 ```text
-received | accepted | in_progress | paused | resumed | superseded | completed | blocked | cancelled
+received | accepted | in_progress | paused | superseded | completed | blocked | cancelled
 ```
 
-Persist `received` on readable delivery. Validate both content hashes, the
-immutable manifest, authority bytes, project rules, both contract hashes,
-transport, and required inputs before `accepted`; a validation failure
-transitions to terminal `blocked` with evidence. Persist `in_progress`
-immediately before the first side effect. A duplicate kickoff with all five
-identity fields equal revalidates the manifest hash, returns the current
-persisted state, and never restarts work. A different manifest id or hash for
-the same task triple is invalid and blocks; execution-affecting changes require
-a new revision.
+`accepted` means: the task is readable, its id and revision match the kickoff,
+its parent entry was read, and the inputs it names exist. `received`,
+`accepted` and `in_progress` may share one commit. A repeated kickoff for a
+recorded task and revision returns the recorded state and never restarts work.
 
-Use `paused` for a reversible pause and include `reason`, `resume_state`, and
-`authority_needed`. An unverified stop produces `paused(reason=pending_auth)`.
-After authentication, append `resumed` with the authority reference and target
-state, then transition back to the recorded state if task content is unchanged;
-otherwise dispatch a new revision. An authenticated cancel appends a
-cancellation report and terminal `cancelled`. Record every transition
-append-only.
+An unverified stop produces a reversible `paused` with the reason and the
+authority needed; an authenticated cancel ends in `cancelled`. A new revision
+does not kill a running job: the old revision becomes `superseded` at a
+reversible boundary, then the new one is accepted; with no safe boundary the
+new revision is `blocked` and escalated. Killing a process or deleting
+artifacts needs authenticated authority.
 
-A new revision does not silently kill an old job. Record `received` for the new
-revision while the old acknowledgement remains accurate. At a reversible safe
-boundary, record what work can be retained, transition the old revision to
-`superseded`, then accept the new revision. If no safe boundary exists, mark
-the new revision `blocked` and escalate. Killing a process or deleting old
-artifacts still requires authenticated authority and applicable safety gates.
-
-An authenticated override creates a new authority record, task revision,
-hash, and manifest entry. It invalidates affected downstream gates and
-dispatches; re-run them against the new tuple. Separate the human's exact
-instruction from executor choices made within delegated scope.
+An instruction that changes scope, inputs, endpoint or acceptance follows
+Dispatch records (new revision); any other instruction is appended with its time
+and affected steps, and only those steps are redone.
 
 ## Gate protocol
 
-Every dispatched revision declares all required gates once, in its immutable
-dispatch manifest. Each definition names an id, owner, objective criterion,
-evidence location, human ownership, and waivability. Each append-only gate
-record contains task id, revision, task SHA-256, manifest id, manifest SHA-256,
-gate id, owner, evidence, timestamp, and one state:
-
-```text
-PASS | FAIL | NOT RUN
-```
-
-Gate ids are unique within the manifest. If no gate applies, declare
-`required_gates=[]` explicitly; never omit the field. A gate definition is
-identified only by the full task/manifest identity plus its gate id.
-
-Required gates release only on `PASS`. `FAIL` and `NOT RUN` block. A human
-instruction to stop review ends further rework but does not turn the current
-state into `PASS`.
-
-The human may waive only a gate that the manifest explicitly marks both
-human-owned and waivable. Preserve the original `FAIL` or `NOT RUN` record and
-append a waiver record keyed by the full task and manifest identity plus gate
-id. Include authenticated authority id/revision/hash, scope, rationale, and any
-approved substitute evidence. A valid waiver is an explicit release exception;
-it is never a rewritten pass. Safety, disclosure, and authorization gates are
-non-waivable. Declare every applicable safety, disclosure, and authorization
-gate; omitting one is itself a blocking review finding.
+A gate is a check that the human, the project's hard rules, or the workspace
+contract requires before release: safety, disclosure, authorization, and any
+review the human asked for. A task declares no other gates, and a batch with
+none declares none. Each gate has an owner and a criterion and is reported once
+as `PASS`, `FAIL` or `NOT RUN` with one line of evidence. `FAIL` and `NOT RUN`
+hold the release and are never rewritten as `PASS`. The human may waive a gate
+the human owns; record the waiver beside the original result. Safety,
+disclosure and authorization gates are not waivable.
 
 ## Supervision
 
-Prefer milestone and result signals. If timed heartbeats are required, use the
-human-agreed interval; otherwise default to 15 minutes. Assign exactly one
-watcher owner per task revision.
+After the kickoff, end the turn; do not watch the executor or the bus with
+model turns. To be woken at delivery, run the workspace's bus watcher once
+through the job command named by the workspace contract: it returns on
+delivery, a blocker, a missing acknowledgement, or the time cap. A failed poll
+is not a signal. Without that command, tell the human that nothing will wake
+this session.
 
-The executor must publish nudge readiness containing the full manifest
-identity, `stall_epoch`, `accepts_nudge=true`, and `input_mode=agent_prompt`.
-Immediately before sending, the watcher rechecks that the target pane is still
-at the named agent prompt, never a shell, password prompt, or running process.
-The fixed nudge grammar is:
+Send a message to a running executor through the code-agent command named by
+the workspace contract. A stalled executor may be resumed with
 
 ```text
-NUDGE task_id=<id> revision=<uint> manifest_id=<id> manifest_sha256=<lowercase-hex> stall_epoch=<uint> token_id=<id>
+NUDGE task_id=<id> revision=<uint> token=<id>
 ```
 
-Apply the same identifier and integer allowlists as kickoff. Send fields through
-a native argv, structured agent-message API, or literal-input API only after
-the readiness check. Never interpolate a nudge into shell source and never send
-it to a shell pane. If readiness cannot be proven, do not nudge; escalate.
-During one verified stall epoch, send at most one nudge. A later nudge requires
-a new epoch with new evidence.
-
-Stop the watcher on terminal `completed`, `superseded`, `blocked`, or
-`cancelled`. `paused` is non-terminal; the watcher waits for an authenticated
-resume/cancel event and does not nudge merely because work is paused.
-
-Watchers are otherwise read-only. They escalate only delivery, a real error, a
-verified stall, failed recovery, or a time cap. Do not claim model or reasoning
-controls that the runtime does not expose.
+sent as data, at most once per verified stall, only to a session at its agent
+prompt, never to a shell or a running process. If a workspace hook reminds you
+to use a command, use it; with a real reason, run the original once more
+unchanged. Do not claim model or reasoning controls that the runtime does not
+expose.
 
 ## Completion and return
 
-Completion reports are immutable or append-only artifacts separate from the
-approved task. Never append results to or edit that task. A report names the
-full task and manifest identity and both contract hashes, work performed,
-evidence paths, checks, gate records, deviations, retained artifacts from
-superseded revisions, and open risks. The executor persists `completed` only
-after the report and result signal exist and all release conditions are
-satisfied; otherwise it uses terminal `blocked`.
+The executor delivers one completion report where the workspace's reception
+contract places it (by default appended below the approved task body, which
+stays unchanged): what ran, the headline numbers with the file each came from,
+deviations, artifact paths, gate results and open risks. It records
+`completed` once the report is pushed and the checks the task requires have
+passed; otherwise `blocked` with the reason. A successful push is the delivery
+signal and needs no receipt commit, second report, or hash index.
 
-On a result signal, reconcile the actual deliverables and raw results with the
-report and conclusions. Verify required hashes and gate records before
-reporting to the human. Durable research results may then be
-recorded in a new research log entry; maintenance and operations results do not
-require a synthetic log.
+On delivery the assistant recomputes the report's headline numbers from the raw
+result files by script, once, and lists any mismatch. It does not replay the
+executor's build, patches or checksum lists, and does not rebuild an
+environment to explain a difference that leaves the reported values unchanged
+at their stated precision; record such a difference and move on. A file copied
+off the execution host is compared with its source once. Durable research
+results may then be recorded in a new research log entry; maintenance and
+operations results do not require a synthetic log.
 
 ## Tier-1 boundary
 

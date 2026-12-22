@@ -38,12 +38,10 @@ boundary; do not fabricate a `Task` merely to route the work. Research-
 direction or claim-changing work still follows the artifact chain in
 `../../references/roles.md`.
 
-Before any side effect from a direct instruction, record its trusted
-user-message event id when exposed. When cross-session binding or a protocol
-requires exact-byte identity, preserve the instruction bytes, revision and
-SHA-256. Otherwise use the event id, or a run-local instruction id if no trusted
-event id is exposed. Record changes to the instruction. This identity is an
-execution record, not a fabricated research `Task`.
+Before any side effect from a direct instruction, note its trusted
+user-message event id when exposed, otherwise a run-local id, and note later
+changes to the instruction. This identity is an execution record, not a
+fabricated research `Task`.
 
 ## Orchestration for large implementation tasks
 

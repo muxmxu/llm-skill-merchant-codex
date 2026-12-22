@@ -16,7 +16,7 @@ read-only and not gated.
 
 If a decision or answer changes after snapshot creation: reset gate_state to
 gating, increment decision_revision, clear gate_authority_ref and
-decision_snapshot, supersede affected task/manifest revisions, and obtain
+decision_snapshot, supersede affected task revisions, and obtain
 fresh approval.
 
 Protocol: references/comment-revision-cycle.md

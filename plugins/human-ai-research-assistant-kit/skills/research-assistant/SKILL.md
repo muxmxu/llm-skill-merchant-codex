@@ -66,18 +66,18 @@ for a discussion or a log alone does not authorize this pipeline or dispatch.
 
 ## Research Assistant Orchestration Workmode
 
-For a non-trivial task that benefits from decomposition, the main Codex
-session runs a clarify → plan → decompose → dispatch → verify → report loop.
-Use bounded sub-agents only when live collaboration tools are available and
-the work is genuinely independent. For artifact-only work, run the same phases
-serially in the main session when delegation is unavailable; work assigned to
-an external implementation endpoint stays there. Methodology:
-`references/ra-orchestration-mode.md`. Do not
-invent per-agent model or effort controls that the live runtime does not
-expose. For non-trivial execution or supervision, the main session stays in
-the coordinator role: implementation endpoints implement, while Codex
-sub-agents may draft, review, and audit. Load `references/task-dispatch.md`
-for auditable handoff, direct-instruction reconciliation, and gate rules.
+Use orchestration only for an explicit dispatch request, parallel independent
+work, an external endpoint, a high-risk delivery, or genuinely large-scale
+work; ordinary discussion, explanation, and one human-facing log are handled
+directly in their selected mode. When orchestrating, the main Codex session
+runs clarify → plan → decompose → dispatch → verify → report, where verify
+means checking the acceptance criteria once. Use bounded sub-agents only when
+live collaboration tools are available and the work is genuinely independent;
+work assigned to an external implementation endpoint stays there, and the main
+session stays in the coordinator role. Methodology:
+`references/ra-orchestration-mode.md`; handoff and gate rules:
+`references/task-dispatch.md`. Do not invent per-agent model or effort controls
+that the live runtime does not expose.
 
 ## Mode Selection
 

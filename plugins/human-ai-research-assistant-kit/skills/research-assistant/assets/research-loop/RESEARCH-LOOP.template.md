@@ -43,7 +43,7 @@ The loop section is written with this template; fields and their order are fixed
 ```markdown
 ## Loop status
 - Stage: {stage}[; parallel: {stage}] (since {date and time}); round {n}
-- Current artifacts: log {link, or none}; delivery {path}, with each task and manifest identity and state
+- Current artifacts: log {link, or none}; delivery {path}, with each task revision and state
 - Next human gate: {gate}[ (does not block dispatch)]; will present {one sentence}
 - Authorized: {action; scope; conditions; the worklog entry it rests on}, or none
 - Contracts for this stage (re-read on entering the stage and after a compaction; per stage when two run in parallel):
@@ -55,7 +55,7 @@ Routine stage changes and convergence checks do not require worklog entries.
 
 ## 3. Standing authorizations
 
-*A row records human-granted scope and conditions; it does not independently authorize a push, kickoff, or message. The applicable authenticated authority and manifest requirements still apply. Leave the table empty to be asked once per batch. Only the human writes rows. An authorization for one topic is not written here: it is given in conversation and recorded in that topic's worklog and loop section.*
+*A row records human-granted scope and conditions; it does not independently authorize a push, kickoff, or message. The applicable authenticated authority and dispatch-record requirements still apply. Leave the table empty to be asked once per batch. Only the human writes rows. An authorization for one topic is not written here: it is given in conversation and recorded in that topic's worklog and loop section.*
 
 | Action | Scope | Conditions | Date |
 |---|---|---|---|
@@ -105,11 +105,11 @@ Routine stage changes and convergence checks do not require worklog entries.
 
 | Item | Value |
 |---|---|
-| Heartbeat interval | TODO (the kit's `task-dispatch.md` Supervision default applies when left out) |
+| Watcher polling interval | TODO: the watcher's own polling period |
 | Acknowledgement time limit after kickoff | TODO |
 | Time cap of a batch | TODO |
 | Tolerance for failed polls | TODO: when repeated failures are reported |
 | `<recovery read budget>` | TODO: total lines for recovery reads, if applicable |
 | `<bus review rounds>` | TODO: cap on rework rounds of the bus review |
 
-The Codex `task-dispatch.md` identity, manifest, gate, transport, and authorization requirements apply to every dispatch; this template grants no authority to send messages or launch agents.
+The Codex `task-dispatch.md` task identity, review, gate, transport, and authorization requirements apply to every dispatch; this template grants no authority to send messages or launch agents.
