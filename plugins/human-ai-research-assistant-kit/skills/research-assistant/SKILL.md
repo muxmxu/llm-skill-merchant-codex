@@ -47,7 +47,7 @@ Workspace facts (vault paths, literature library, note spaces, code repos) live 
 - Doc missing → say so and offer init; do not guess paths from the workspace.
 - A required section missing → ask the user; do not infer its content.
 
-**Contract directory.** `RESEARCH-CONTEXT.md` itself always sits at the workspace root (it is the bootstrap anchor). Every *other* workspace contract doc this kit consumes — the orchestration table (`ORCHESTRATION.md`), the paper-writing contract, presentation style/layout contracts, tone contracts, venue review checklists — lives in a dedicated directory under the workspace root:
+**Contract directory.** `RESEARCH-CONTEXT.md` stays at the workspace root. Unless resolved by an explicit pointer or a user-level contract, look up the orchestration table (`ORCHESTRATION.md`), paper-writing and paper-revision (`PAPER-REVISION.md`) contracts, presentation style and layout contracts, tone contracts, research-log use contract and venue review checklists in this workspace directory:
 
 ```
 merchant_skill_contract/HUMAN-AI-RA-CONTRACT/

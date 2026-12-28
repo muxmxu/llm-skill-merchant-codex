@@ -9,6 +9,11 @@ Role: AI Code Agent, **implementation mode** (see `../../references/roles.md`;
 a project-local ROLE.txt overrides it). Unlike exp/eval/ops, this skill DOES
 change code — under the project's rules doc and the task artifact's scope.
 
+For an exact `DISPATCH task_id=<id> revision=<uint>` or its matching
+`NUDGE`, follow `references/bus.md` first. Select the execution mode from
+the published task. The receiving host needs only the code-agent plugin
+and the project's own instructions, bus and inputs.
+
 ## Execution compatibility
 
 For execution, read `../../references/execution-compatibility.md`. Guided

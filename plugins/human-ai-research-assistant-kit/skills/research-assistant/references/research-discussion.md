@@ -63,6 +63,9 @@ Use this mode when the human:
 
 ## Active Retrieval
 
+- Before using a log as evidence, read the workspace's research-log use
+  contract if present. Interpret temporary concepts and AI attribution
+  markers in the scope it defines.
 - Read the human's own materials directly (Obsidian research logs, repo code,
   configs, `reference/` PDFs, prior progress entries). Do not ask the human to
   paste what you can read yourself.

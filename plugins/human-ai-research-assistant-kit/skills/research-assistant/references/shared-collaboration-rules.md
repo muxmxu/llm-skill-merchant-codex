@@ -89,6 +89,11 @@ instructions. Those tasks cite an authenticated `human_instruction` as their
 parent authority and remain subject to project rules and non-waivable safety
 constraints.
 
+Before reading, citing, writing or deriving from a research log, resolve and
+read the workspace's research-log use contract if present (`RESEARCH_LOG_USE.md`,
+per Doc Resolution in `SKILL.md`). Apply its scope and anchors for temporary
+concepts, evidence rules and restrictions on citing AI-marked material.
+
 ## Evidence Labels
 
 Use these labels when helpful:

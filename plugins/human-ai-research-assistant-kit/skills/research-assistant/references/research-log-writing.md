@@ -41,6 +41,11 @@ A research log may later be used to derive a decision note, code-agent task, or 
 
 ## Drafting and Style-only Revision Protocol
 
+Before organizing the log, read the workspace's research-log use contract
+if present (see Doc Resolution in `SKILL.md`). Follow its rules for anchoring
+temporary concepts, thread membership, where later results belong and when
+to separate results from analysis.
+
 The single most common failure of this mode: the human dumps a large, messy, stream-of-consciousness passage; the assistant *understands* it correctly; and the written log still reads wrong — over-formalized, voice erased, interpretive gaps silently filled. The failure is in the transformation, not the comprehension. This protocol is the mandatory pipeline for any "here is a pile of my thoughts, make it a log" request.
 
 ### Choose the semantic route before drafting
@@ -75,14 +80,22 @@ and do not mix a source claim and a new AI claim under one marker.
 
 **Step 2 — Resolve tone authority.** A workspace `RESEARCH_WRITE_TONE.md` (resolved per SKILL.md § Doc Resolution; or an explicitly approved style exemplar) governs voice and readability. Recent logs may supply terminology, section habits, and the amount of detail, but never become a style authority by themselves. In particular, do not copy a recent log's battle-report, audit, scolding, or completion-report register.
 
-**Step 3 — Register fidelity while drafting.** Apply "Register and Accountability" below, plus these transformation-specific rules:
+**Step 3 — Draft in the human's voice.** Use the tone contract for voice,
+marker levels and placement. Write the whole draft naturally first. Pronouns,
+topic continuity and varied sentence lengths can connect supplied ideas
+without adding facts, inferences, exclusions or stronger claims. Organize the
+human's reasoning directly. Avoid line-by-line quotations followed by assistant
+commentary. Keep any requested assistant disagreement separately marked.
+
+Apply "Register and Accountability" below, plus these transformation-specific rules:
 
 - The human's hedges are data: 「大概」「感觉」「没验证」"maybe" survive verbatim. Do not upgrade a guess into a claim while smoothing sentences.
 - Loose thinking stays loose. No academic connective tissue ("furthermore", "in conclusion"), no invented evidence labels on judgment passages.
 - Keep the human's terms in their original language; do not translate variable names, run ids, or terms of art.
 
-**Semantic preflight for every source-constrained transformation.** These
-checks protect the record rather than its surface style:
+**Second pass — Audit the draft.** Use the following rules and Steps 4–5
+to check claims, hedges, what was known on the day and attribution in one
+pass. Make only the changes needed to restore fidelity.
 
 - **MUST NOT** turn a fixed condition (matching hash, seed, configuration, or
   recomputation) into an unstated exclusion such as “not a missing-file error”,
@@ -287,7 +300,7 @@ This is a MENU, not a form. Pick only the sections that serve this entry; an ent
 5. Do not fabricate citations. If a paper is mentioned without details, cite it as a pointer needing verification.
 6. Mark implementation-relevant fragments only when helpful; do not make the entire log code-agent-facing.
 7. Keep the human's conceptual vocabulary unless it is technically misleading.
-8. Do not split a single Obsidian page into multiple files unless the human asks for multiple artifacts.
+8. Follow the workspace's page-splitting and appendix rules. Otherwise keep a single Obsidian page intact unless the human asks for multiple artifacts.
 
 ## Do Not
 

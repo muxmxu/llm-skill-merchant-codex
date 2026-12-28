@@ -115,6 +115,9 @@ the human.
 
 Where the workspace contract names a code-agent launch command, start the
 executor with it; do not invoke the agent CLI directly.
+The receiving host needs the code-agent plugin, project instructions,
+bus contracts and task inputs. It can receive the task without access to
+the research archive or the research-assistant plugin.
 
 Never paste the task body into an endpoint. The kickoff carries identifiers
 only:
@@ -165,6 +168,12 @@ the human owns; record the waiver beside the original result. Safety,
 disclosure and authorization gates are not waivable.
 
 ## Supervision
+
+After an uncertain launch, reconcile the launcher's status with the bus
+acknowledgement before retrying or changing hosts. Preserve an existing
+session across handoff. Keep host, task, revision, published commit, last
+reviewed commit and thread ID in the private task record. Keep thread IDs
+off the bus. A handoff alone authorizes neither publication nor another launch.
 
 After the kickoff, end the turn; do not watch the executor or the bus with
 model turns. To be woken at delivery, run `scripts/bus_watch.py` once

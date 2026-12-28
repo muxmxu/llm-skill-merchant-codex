@@ -4,4 +4,7 @@ When producing or editing a skill in this public repository, keep it abstract: d
 
 # Repository maintenance
 
-Keep `master` as the integration branch. Create a branch only when needed; integrate completed work and remove its local and remote branch promptly. Do not leave task branches unattended. Preserve unmerged work and check remote state before cleanup.
+`master` is the sole source for these skills. Work directly on it and leave no task branches.
+After changing a plugin, bump its manifest version and run `python3 scripts/check_skills.py`.
+Commit and push to `origin/master`, refresh the Git marketplace and reinstall the affected plugins.
+Use the installed plugins. Keep no separate skill copies in the Codex home directory.

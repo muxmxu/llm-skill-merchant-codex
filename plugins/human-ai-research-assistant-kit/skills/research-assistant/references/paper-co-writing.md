@@ -48,6 +48,12 @@ Consult the contract's routing table. The default routing (override per contract
 - **Formula-dense sections**: the assistant may draft from skeleton + logs + code + designated prior papers. Expect the draft to be heavily rewritten; it is material, not a candidate final text. The economic rationale is notation production speed, not prose quality.
 - **The author's own sentences** (any language): fix spelling and morphology only; compress toward the author's stated density target if asked. The sentence architecture and any inline semantic markers survive verbatim. An awkward construction may be load-bearing — ask before smoothing.
 
+**Two-pass drafting.** Within the permitted scope, draft naturally from the
+author's skeleton, verified facts and any companion style card (for example,
+`PAPER-STYLE-CARD.md` beside the writing contract). Then check claim strength,
+qualifiers, notation and write-block formatting separately. Change only what
+that check requires.
+
 **Staging protocol**: assistant output is shown in conversation or written into a designated draft area — never directly into text the author has already claimed. The author accepting (or hand-pasting) is what moves text into the manuscript.
 
 ### Stage 2 — Claiming
@@ -65,6 +71,12 @@ Exit: the author declares the chapter claimed.
 Owner: assistant (subagents welcome; scripts beat model judgment for anything countable).
 
 Checklist: symbol-collision sweep (new symbols checked against the whole manuscript and the symbol registry, e.g. `terms.tex`, before use); first-use expansion of every abbreviation; independent code-vs-description verification using the resolved config of the actual run, never a root template; experiment-instance values (hyperparameters, loss weights) placed in the experiment section, not the method section; surface grammar and spelling pass.
+
+**Metric definition check.** Follow `metric-definition-check.md` when results
+first enter the tables. Recheck affected metrics when definitions, inputs,
+code or results change. Before submission, confirm coverage of the current
+version and reuse unchanged checks. Quote a definition in a rebuttal only
+if it passed.
 
 Prohibited: writing fixes into claimed regions. Audit findings are reported; the author dispatches.
 
