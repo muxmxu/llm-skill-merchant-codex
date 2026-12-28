@@ -167,8 +167,9 @@ disclosure and authorization gates are not waivable.
 ## Supervision
 
 After the kickoff, end the turn; do not watch the executor or the bus with
-model turns. To be woken at delivery, run the workspace's bus watcher once
-through the job command named by the workspace contract: it returns on
+model turns. To be woken at delivery, run `scripts/bus_watch.py` once
+(`references/bus-watch.md`) through the job command named by the workspace
+contract: it returns on
 delivery, a blocker, a missing acknowledgement, or the time cap. A failed poll
 is not a signal. Without that command, tell the human that nothing will wake
 this session.

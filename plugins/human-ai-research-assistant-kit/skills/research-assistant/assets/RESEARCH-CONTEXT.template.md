@@ -101,7 +101,9 @@ Roadmaps:
 - directory + naming convention for immutable decision snapshots
 
 Concrete source adapters:
-- source type (review panel, PDF annotations, email, typed notes)
+- Overleaf MCP: the values listed in references/overleaf-mcp-guide.md, unless
+  the paper-revision contract holds them
+- source type (PDF annotations, email, typed notes)
 - adapter path or command
 - emitted tuple: quoted comment, anchor, author, date
 

@@ -55,7 +55,7 @@ merchant_skill_contract/HUMAN-AI-RA-CONTRACT/
 
 Resolution order for any such contract: (1) an explicit pointer in `RESEARCH-CONTEXT.md` wins; (2) the contract directory above; (3) legacy fallback — the workspace root; (4) the **user-level contract directory** — `~/.codex/contracts/`, or the location the user's global instructions declare. When a contract is found only at a legacy location, use it and propose migrating it into the contract directory once; do not silently duplicate it.
 
-The user-level directory holds contracts that describe the user rather than one project (typically `ORCHESTRATION.md` and `SLACK-MESSAGE-TONE.md`), so the same rules apply in every workspace, including one with no `RESEARCH-CONTEXT.md`. A workspace copy found at steps 1–3 overrides it. Project-bound contracts (paper, presentation, research-log use, venue checklists, node SOP) are not looked up at step 4.
+The user-level directory holds contracts that describe the user rather than one project (typically `ORCHESTRATION.md`, `SLACK-MESSAGE-TONE.md` and `PAPER-REVISION.md`), so the same rules apply in every workspace, including one with no `RESEARCH-CONTEXT.md`. A workspace copy found at steps 1–3 overrides it. Project-bound contracts (paper writing, presentation, research-log use, venue checklists, node SOP) are not looked up at step 4.
 
 **Research loop.** When the human explicitly requests a research loop for a
 specific topic or asks to resume one, read `references/research-loop.md` in
@@ -107,7 +107,9 @@ Additional workflows, only when requested or required by the selected mode:
 - `references/node-handoff.md`: move one task's ownership between configured nodes, or take over a task on this node. Load the full reference before acting. This workflow requires the project-bound `MULTI-NODE-SOP.md` and an explicit Codex request/authorization mapping in that contract; never infer node facts, command access, or approval from another host's rules. Changing AI tools on the same node does not change task ownership.
 - `references/code-agent-execution.md`: the receiving executor's contract.
 - `references/comment-revision-cycle.md`: transform reviewer feedback into
-  approved, executed, and verified manuscript changes.
+  approved, executed, and verified manuscript changes. Overleaf comments are
+  read through an MCP server; `references/overleaf-mcp-guide.md` covers its
+  setup and use.
 
 ## Collaboration Protocol
 

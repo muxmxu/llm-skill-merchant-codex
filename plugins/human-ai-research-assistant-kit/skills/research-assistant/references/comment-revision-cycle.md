@@ -5,7 +5,7 @@ reviews, editor notes — into confirmed, executed, verified edits. Comment
 **sources** vary endlessly (an Overleaf review panel, PDF annotations, a
 plain-text email, verbal notes typed up); the **cycle** is invariant. This
 file defines the cycle. Concrete source adapters live in the workspace, not
-here (see "Adapters", below).
+here (see "Adapters", below); the one exception is the Overleaf MCP guide.
 
 The organizing principle: **progress lives in one roadmap file, never in an
 AI's head.** Any AI picking the roadmap up cold reads the file-level
@@ -15,6 +15,12 @@ proof that the human approved execution. Execution also requires an
 authenticated gate reference and an immutable decision snapshot. Building or
 compiling to verify a fix needs the workspace toolchain, resolved from
 `RESEARCH-CONTEXT.md` rather than guessed or embedded here.
+
+**Contract first.** Resolve the paper-revision contract, `PAPER-REVISION.md`, by
+the Doc Resolution order in SKILL.md and read it in full before step 1. It
+supplies the human's own rules (batch directory, comment sources, how items are
+written and confirmed) and wins wherever it differs from this file. Without
+one, use the defaults below.
 
 ## The four-step cycle (actor ownership)
 
@@ -41,6 +47,10 @@ code agent executes; the human decides and gates.
 ```
 
 ### Step 1 — comment → roadmap (AI assistant)
+
+Overleaf comments are read through an MCP server: follow
+`references/overleaf-mcp-guide.md`, and if the server is not enabled, tell the
+human and offer the setup in that guide.
 
 Take the adapter's output (per comment: quoted text + anchor + author +
 date) and write **one roadmap file** with one block per comment, using the
@@ -239,13 +249,24 @@ Every comment is exactly one of:
 
 ## Roadmap file location
 
-One roadmap file per review batch. Do not use a fixed name; suggest
-`revision-roadmap-<YYYY-MM-DD>.md`, or on a delivery bus:
-`progress/<YYYY-M-D>/reference/progress<N>/revision-roadmap.md`. Put immutable
-decision snapshots beside it with a revisioned name such as
-`revision-roadmap-<YYYY-MM-DD>-decision-v1.md`. Record both path conventions
-in `RESEARCH-CONTEXT.md` (see "Adapters") so cold handoff can resolve them
-from disk rather than conversation memory.
+One roadmap file per review batch, kept beside the comments it answers:
+
+```
+comments/<YYYY-MM-DD>-<source>/
+  <raw source files>    verbatim; not edited after saving
+  roadmap.md            decisions and status
+  roadmap-decision-v<N>.md  immutable decision snapshots
+```
+
+`<source>` is `advisor`, `peer` or `author`; the date is the day the comments
+were made. Git-ignore `comments/` in the paper repository, so that raw reviews
+never reach co-authors or a synced editor. Record the path
+in `RESEARCH-CONTEXT.md` (see "Adapters") so cold handoff can resolve it from
+disk rather than conversation memory.
+
+When a batch is dispatched over a delivery bus, the bus carries copies under
+`progress/<YYYY-M-D>/reference/progress<N>/`; the files in `comments/` stay the
+record.
 
 ## Handoff to task-dispatch (step 3 at scale)
 
@@ -283,7 +304,7 @@ dispatch machinery only when authenticated human intent and workspace rules
 authorize direct editing. The three-check gate, immutable snapshot, discipline
 list, and step-4 review still apply.
 
-## Adapters (out of scope for the kit)
+## Adapters
 
 Step 1 consumes a uniform tuple per comment:
 
@@ -291,12 +312,12 @@ Step 1 consumes a uniform tuple per comment:
 { quoted comment text, anchor (file:line or section), author, date }
 ```
 
-Any tool or process that yields that tuple can feed the cycle — an Overleaf
-review-panel extractor, a PDF-annotation dumper, a script that parses an
-email thread, or the human simply typing verbal notes into the tuple by
-hand. A human-provided file already in this tuple form needs **no adapter**;
-it feeds step 1 directly. The **adapter concept** is part of this cycle;
-**concrete adapters are not part of the kit.** They are project-specific
+Any tool or process that yields that tuple can feed the cycle — the Overleaf
+MCP, a PDF-annotation dumper, a script that parses an email thread, or the
+human simply typing verbal notes into the tuple by hand. A human-provided file
+already in this tuple form needs **no adapter**; it feeds step 1 directly. The
+**adapter concept** is part of this cycle; **concrete adapters are not part of
+the kit**, except the Overleaf MCP guide. The others are project-specific
 (source formats, capture pitfalls, dual git-vs-comments channels) and live in
 the user's workspace. This workspace's concrete adapters and its
 roadmap-storage dir are recorded under the `## Comment-revision adapters &
@@ -317,7 +338,7 @@ manuscript_baseline: <commit>; worktree_diff_sha256=clean
 date: 2026-07-20
 gate_state: ready
 gate_authority_ref: <authenticated-human-instruction-id>@1
-decision_snapshot: revision-roadmap-2026-07-20-decision-v1.md@sha256:<64-char hash>
+decision_snapshot: roadmap-decision-v1.md@sha256:<64-char hash>
 
 ### [1]
 - anchor:      sec/method.tex:32
