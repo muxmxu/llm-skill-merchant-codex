@@ -30,7 +30,7 @@ new thread.
 | Plugin | Skills | Purpose |
 |---|---|---|
 | `human-ai-code-agent-kit` | `impl`, `exp`, `eval`, `ops`, `codebase-snapshot`, `long-term`, `code-handoff`, `code-takeover` | Implementation, experiments, evaluation, compute operations, inspection, long-term runs, and node handoff. |
-| `human-ai-research-assistant-kit` | `research-assistant` | Research discussion, explanation, logs, decisions, tasks, references, literature surveys, presentations, paper co-writing, venue-anchored review, gated reviewer-comment-to-manuscript revision, resumable research loops, and contract-governed multi-node handoffs. |
+| `human-ai-research-assistant-kit` | `research-assistant`, `vsr-based-listening-page` | Research discussion, explanation, VSR listening comparisons, logs, decisions, tasks, references, literature surveys, presentations, paper co-writing, venue-anchored review, gated reviewer-comment-to-manuscript revision, resumable research loops, and contract-governed multi-node handoffs. |
 | `slack-message` | `slack-message-drafting` | Recipient-aware Slack drafting for manual sending; never posts messages. |
 | `agent-workspace` | `agent-workspace` | Per-task `worklog.md`, `STATUS.md`, and `HANDOFF.md` continuity records. |
 | `magi` | `magi` | Evidence-audited decision council with human arbitration. Claude command and Workflow wrappers are not included. |

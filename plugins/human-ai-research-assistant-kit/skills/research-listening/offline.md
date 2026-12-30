@@ -1,9 +1,4 @@
----
-name: research-listening
-description: Create an offline comparison listening page for research audio from a configured listening pack.
----
-
-# Research listening
+# Offline renderer reference
 
 Find and read `<project-listening-contract>` when the consuming project defines one; that contract supplies project-specific conventions and locations. Prepare a local pack of matched scenes and corresponding stereo 16-bit PCM WAV files. Condition switching preserves elapsed time in seconds; check that files are temporally aligned if the comparison depends on alignment. Preserve the original audio. A personal comparison page is not by itself a formal listening test or a scoring protocol; follow the project contract and the human's instructions for any formal assessment.
 

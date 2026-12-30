@@ -1,0 +1,4 @@
+interface:
+  display_name: "VSR Listening Page"
+  short_description: "Prepare and open research audio comparisons in VSR"
+  default_prompt: "Use $vsr-based-listening-page to compare the same scenes across these speech synthesis runs in VSR."

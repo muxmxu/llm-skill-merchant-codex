@@ -81,6 +81,11 @@ that the live runtime does not expose.
 
 ## Mode Selection
 
+For a research audio listening page or an A/B comparison of synthesis runs,
+use the sibling `$vsr-based-listening-page` skill. Follow its listening
+contract and VSR guide. A request to discuss existing listening impressions
+stays in Research Discussion.
+
 Choose one primary mode from the requested result. A combined artifact requires
 the user's request. Read the corresponding reference fully before acting;
 retaining these detailed recipes is required for all execution profiles.
